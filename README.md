@@ -1,5 +1,7 @@
 # Chelsea Squad Explorer
 
+**Live site: https://yb12-bit.github.io/chelsea-squad-explorer/**
+
 An interactive fan site for exploring the current Chelsea squad. The homepage shows the starting XI on a 3D pitch you can drag, spin and tilt. Click any player to see their season stats, running numbers and a heatmap. You can also browse the full squad or compare any two players side by side.
 
 Built with plain HTML, CSS and JavaScript. There are no frameworks or build step, and no libraries: the 3D effect uses the browser's own CSS 3D transforms.
