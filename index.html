@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Chelsea Squad Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#squad" aria-label="Chelsea Squad Explorer, home">
+        <span class="brand-mark" aria-hidden="true">CFC</span>
+        <span class="brand-text">
+          <span class="brand-title">Chelsea Squad Explorer</span>
+          <span class="brand-meta" id="header-meta">Loading squad data&hellip;</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#squad" data-nav="squad">Squad</a>
+        <a href="#compare" data-nav="compare">Compare</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="view-squad" class="view view-home" aria-labelledby="hero-title">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="hero-kicker" id="hero-kicker"></p>
+            <h1 class="hero-title" id="hero-title">The Blues,<br>in formation.</h1>
+            <p class="hero-lede">Drag the pitch to turn it. Pick any player for their season numbers, running data and where they spend the game.</p>
+            <div class="hero-actions">
+              <a class="pill pill-light" id="to-squad" href="#squad">Full squad <span aria-hidden="true">&rarr;</span></a>
+              <button type="button" class="pill pill-ghost" id="pitch-reset">Reset view</button>
+            </div>
+          </div>
+          <div class="stage" id="pitch-stage" tabindex="0" role="group" aria-label="3D pitch showing the starting eleven. Drag, or use the arrow keys, to rotate it. Choose a player to see their profile.">
+            <div class="pitch-scaler">
+              <div class="pitch" id="pitch">
+                <span class="pitch-edge pitch-edge-top" aria-hidden="true"></span>
+                <span class="pitch-edge pitch-edge-bot" aria-hidden="true"></span>
+                <span class="pitch-edge pitch-edge-l" aria-hidden="true"></span>
+                <span class="pitch-edge pitch-edge-r" aria-hidden="true"></span>
+                <span class="pitch-grass" aria-hidden="true"></span>
+                <span class="pitch-sheen" aria-hidden="true"></span>
+                <span class="pm pm-touch" aria-hidden="true"></span>
+                <span class="pm pm-half" aria-hidden="true"></span>
+                <span class="pm pm-circle" aria-hidden="true"></span>
+                <span class="pm pm-box-top" aria-hidden="true"></span>
+                <span class="pm pm-box-bot" aria-hidden="true"></span>
+                <span class="pm pm-six-bot" aria-hidden="true"></span>
+                <span class="pm pm-six-top" aria-hidden="true"></span>
+              </div>
+            </div>
+            <p class="stage-hint" aria-hidden="true">Drag to rotate &middot; tap a player</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container profile" id="profile" aria-labelledby="profile-name" aria-live="polite"></section>
+
+      <div class="container" id="full-squad">
+        <div class="view-head">
+          <h2 id="squad-heading" class="section-title" tabindex="-1">Full squad</h2>
+          <p class="view-sub" id="squad-summary"></p>
+        </div>
+
+        <form class="toolbar" id="toolbar" role="search" onsubmit="return false;">
+          <div class="field field-search">
+            <label for="search">Search players</label>
+            <input id="search" type="search" placeholder="e.g. Palmer" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="sort">Sort by</label>
+            <select id="sort">
+              <option value="points">Total points</option>
+              <option value="goals">Goals</option>
+              <option value="assists">Assists</option>
+              <option value="form">Form</option>
+              <option value="price">Price</option>
+              <option value="minutes">Minutes</option>
+              <option value="name">Name (A&ndash;Z)</option>
+            </select>
+          </div>
+          <fieldset class="field chips">
+            <legend>Position</legend>
+            <div class="chip-row" id="pos-filter">
+              <button type="button" class="chip" data-pos="ALL" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-pos="GK" aria-pressed="false">GK</button>
+              <button type="button" class="chip" data-pos="DEF" aria-pressed="false">DEF</button>
+              <button type="button" class="chip" data-pos="MID" aria-pressed="false">MID</button>
+              <button type="button" class="chip" data-pos="FWD" aria-pressed="false">FWD</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <p class="sr-only" id="results-status" aria-live="polite"></p>
+        <div id="squad"></div>
+      </div>
+    </section>
+
+    <section id="view-compare" class="view" aria-labelledby="compare-heading" hidden>
+      <div class="container">
+        <div class="view-head">
+          <h1 id="compare-heading" class="section-title" tabindex="-1">Compare players</h1>
+          <p class="view-sub">Pick two players to see their season stats side by side.</p>
+        </div>
+        <div class="compare-pickers">
+          <div class="field picker picker-a">
+            <label for="cmp-a"><span class="swatch swatch-a" aria-hidden="true"></span>Player A</label>
+            <select id="cmp-a"></select>
+          </div>
+          <button type="button" class="btn btn-ghost swap-btn" id="cmp-swap" aria-label="Swap players A and B">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Swap</span>
+          </button>
+          <div class="field picker picker-b">
+            <label for="cmp-b"><span class="swatch swatch-b" aria-hidden="true"></span>Player B</label>
+            <select id="cmp-b"></select>
+          </div>
+        </div>
+        <div id="compare-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footer-meta">Unofficial fan project. Statistics from the Fantasy Premier League data feed.</p>
+    </div>
+  </footer>
+
+  <dialog id="player-dialog" class="player-dialog" aria-labelledby="pd-title">
+    <div id="player-dialog-body"></div>
+  </dialog>
+
+  <!-- data.js (generated) must load before app.js -->
+  <script src="data.js"></script>
+  <script src="lineup.js"></script>
+  <script src="app.js"></script>
+  <script src="pitch.js"></script>
+</body>
+</html>
